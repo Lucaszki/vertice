@@ -1,0 +1,22 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="v-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1117"/>
+      <stop offset="100%" stop-color="#131D27"/>
+    </linearGradient>
+    <linearGradient id="v-em" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="60%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="v-peak" x1="24" y1="10" x2="40" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#v-bg)"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" stroke="#10B981" stroke-opacity="0.28" stroke-width="1.5"/>
+  <path d="M12 17L28.2 49.5C29 51 30.5 51.8 32 51.8V38.6L21.5 17H12Z" fill="url(#v-em)"/>
+  <path d="M52 17L35.8 49.5C35 51 33.5 51.8 32 51.8V38.6L42.5 17H52Z" fill="url(#v-em)" fill-opacity="0.62"/>
+  <path d="M32 12L38.8 22.5L32 32L25.2 22.5L32 12Z" fill="url(#v-peak)"/>
+</svg>

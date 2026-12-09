@@ -1,0 +1,19 @@
+{{- if include "vertice.pluginsRunnerEnabled" . }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "vertice.fullname" . }}-plugins-runner
+  labels:
+    {{- include "vertice.labels" . | nindent 4 }}
+    app.kubernetes.io/component: plugins-runner
+spec:
+  type: ClusterIP
+  ports:
+    - port: {{ .Values.plugins.runner.service.port }}
+      targetPort: http
+      protocol: TCP
+      name: http
+  selector:
+    {{- include "vertice.selectorLabels" . | nindent 4 }}
+    app.kubernetes.io/component: plugins-runner
+{{- end }}

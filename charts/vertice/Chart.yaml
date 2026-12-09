@@ -1,0 +1,31 @@
+apiVersion: v2
+name: vertice
+description: A Helm chart for Vértice, an open-source personal finance application.
+type: application
+version: 0.25.0
+appVersion: "0.25.0"
+icon: https://raw.githubusercontent.com/Lucaszki/vertice/main/frontend/public/icon-192x192.png
+home: https://github.com/Lucaszki/vertice
+sources:
+  - https://github.com/Lucaszki/vertice
+keywords:
+  - finance
+  - accounting
+  - vertice
+annotations:
+  # Artifact Hub only accepts ai-machine-learning, database,
+  # integration-delivery, monitoring-logging, networking, security, storage or
+  # streaming-messaging, and none of them describe a personal finance app. An
+  # invalid value fails the whole package, and omitting the field entirely lets
+  # Artifact Hub predict one from the keywords, which would be just as wrong,
+  # so opt out of the prediction instead.
+  artifacthub.io/category: skip-prediction
+  artifacthub.io/license: "AGPL-3.0"
+  artifacthub.io/images: |
+    - name: vertice-backend
+      image: ghcr.io/lucaszki/vertice-backend:latest
+    - name: vertice-frontend
+      image: ghcr.io/lucaszki/vertice-frontend:latest
+  artifacthub.io/links: |
+    - name: Source
+      url: https://github.com/Lucaszki/vertice

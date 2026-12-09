@@ -1,0 +1,72 @@
+{{- if and (include "vertice.pluginsRunnerEnabled" .) .Values.plugins.egress.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "vertice.fullname" . }}-plugins-egress
+  labels:
+    {{- include "vertice.labels" . | nindent 4 }}
+    app.kubernetes.io/component: plugins-egress
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      {{- include "vertice.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: plugins-egress
+  template:
+    metadata:
+      {{- if not .Values.plugins.runner.existingSecret }}
+      annotations:
+        checksum/plugins-secret: {{ include "vertice.pluginsSecretChecksum" . }}
+      {{- end }}
+      labels:
+        {{- include "vertice.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: plugins-egress
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: plugins-egress
+          image: "{{ include "vertice.pluginsImage" . }}"
+          imagePullPolicy: {{ .Values.plugins.runner.image.pullPolicy }}
+          command:
+            - python
+            - -m
+            - plugin_runner.egress
+          ports:
+            - name: proxy
+              containerPort: {{ .Values.plugins.egress.port }}
+              protocol: TCP
+          readinessProbe:
+            tcpSocket:
+              port: proxy
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          env:
+            - name: PYTHONDONTWRITEBYTECODE
+              value: "1"
+            - name: PLUGINS_EGRESS_PORT
+              value: {{ .Values.plugins.egress.port | quote }}
+            - name: PLUGINS_EGRESS_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "vertice.pluginsSecretName" . }}
+                  key: PLUGINS_EGRESS_SECRET
+            {{- with .Values.plugins.egress.extraEnv }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          securityContext:
+            runAsUser: 65534
+            runAsGroup: 65534
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          {{- if .Values.plugins.egress.resources }}
+          resources:
+            {{- toYaml .Values.plugins.egress.resources | nindent 12 }}
+          {{- end }}
+{{- end }}

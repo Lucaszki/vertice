@@ -1,0 +1,401 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #F6F8FA;
+  --foreground: #0B1220;
+  --card: #FFFFFF;
+  --card-foreground: #0B1220;
+  --popover: #FFFFFF;
+  --popover-foreground: #0B1220;
+  --primary: #059669;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EEF2F6;
+  --secondary-foreground: #0B1220;
+  --muted: #EEF2F6;
+  --muted-foreground: #5B677B;
+  --accent: #ECFDF5;
+  --accent-foreground: #047857;
+  --destructive: #E11D48;
+  --destructive-foreground: #FFFFFF;
+  --border: #E2E8F0;
+  --input: #E2E8F0;
+  --ring: #059669;
+  --radius: 0.75rem;
+  /* Vértice Fintech chart palette: emerald, warm amber, sky, violet, rose, teal */
+  --chart-1: #059669;
+  --chart-2: #D97706;
+  --chart-3: #0284C7;
+  --chart-4: #7C3AED;
+  --chart-5: #E11D48;
+  --chart-6: #0D9488;
+  --chart-7: #EA580C;
+  --chart-8: #4F46E5;
+  --chart-9: #16A34A;
+  --chart-10: #C026D3;
+  --chart-11: #CA8A04;
+  --chart-12: #0891B2;
+  /* "Other", a comparison or a range: present but not the subject. */
+  --chart-muted: #94A3B8;
+  /* Money in and money out, wherever a chart draws them. */
+  --chart-income: #10B981;
+  --chart-expense: #F43F5E;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #0B1220;
+  --sidebar-primary: #059669;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #ECFDF5;
+  --sidebar-accent-foreground: #047857;
+  --sidebar-border: #E2E8F0;
+  --sidebar-ring: #059669;
+  --sidebar-muted: #64748B;
+}
+
+.dark {
+  --background: #080B10;
+  --foreground: #F1F5F9;
+  --card: #10151E;
+  --card-foreground: #F1F5F9;
+  --popover: #131924;
+  --popover-foreground: #F1F5F9;
+  --primary: #10B981;
+  --primary-foreground: #03150E;
+  --secondary: #18202D;
+  --secondary-foreground: #F1F5F9;
+  --muted: #161D29;
+  --muted-foreground: #8B97AB;
+  --accent: #0D2620;
+  --accent-foreground: #34D399;
+  --destructive: #FB7185;
+  --destructive-foreground: #18060B;
+  --border: #1E2736;
+  --input: #1E2736;
+  --ring: #10B981;
+  --chart-1: #10B981;
+  --chart-2: #F59E0B;
+  --chart-3: #38BDF8;
+  --chart-4: #A78BFA;
+  --chart-5: #FB7185;
+  --chart-6: #2DD4BF;
+  --chart-7: #FB923C;
+  --chart-8: #818CF8;
+  --chart-9: #4ADE80;
+  --chart-10: #E879F9;
+  --chart-11: #FACC15;
+  --chart-12: #22D3EE;
+  --chart-muted: #64748B;
+  --chart-income: #10B981;
+  --chart-expense: #FB7185;
+  --sidebar: #0B0F16;
+  --sidebar-foreground: #F1F5F9;
+  --sidebar-primary: #10B981;
+  --sidebar-primary-foreground: #03150E;
+  --sidebar-accent: #112320;
+  --sidebar-accent-foreground: #34D399;
+  --sidebar-border: #1A2230;
+  --sidebar-ring: #10B981;
+  --sidebar-muted: #7C899E;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-muted: var(--chart-muted);
+  --color-chart-income: var(--chart-income);
+  --color-chart-expense: var(--chart-expense);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-muted: var(--sidebar-muted);
+}
+
+/*
+ * Directional icons and arrows point the other way in right-to-left layouts:
+ * "next", "forward" and "open" lead toward the left there. Lucide icons are
+ * matched by class; text arrows use .rtl-mirror. Opt an icon out with
+ * .rtl-no-flip when its direction is handled on its own.
+ */
+[dir='rtl']
+  :is(
+    .lucide-arrow-left,
+    .lucide-arrow-right,
+    .lucide-chevron-left,
+    .lucide-chevron-right,
+    .lucide-chevrons-left,
+    .lucide-chevrons-right,
+    .lucide-move-left,
+    .lucide-move-right,
+    .rtl-mirror
+  ):not(.rtl-no-flip) {
+  transform: scaleX(-1);
+}
+
+.rtl-mirror {
+  display: inline-block;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--app-font, 'Plus Jakarta Sans', 'Geist', 'Inter', system-ui, -apple-system, sans-serif);
+    font-feature-settings: "cv02","cv03","cv04","cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .dark body {
+    background-image:
+      radial-gradient(ellipse 80% 45% at 20% -10%, rgba(16, 185, 129, 0.065), transparent 60%),
+      radial-gradient(ellipse 65% 40% at 88% -5%, rgba(245, 158, 11, 0.04), transparent 55%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3 {
+    letter-spacing: -0.03em;
+  }
+}
+
+/* Fintech Premium Dark frosted-glass card & surface elevation */
+.dark [data-slot="card"] {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--card) 94%, #1E293B 6%) 0%,
+    color-mix(in srgb, var(--card) 96%, transparent) 100%
+  );
+  backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.045),
+    0 10px 30px -15px rgba(0, 0, 0, 0.55);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.dark [data-slot="card"]:hover {
+  border-color: color-mix(in srgb, var(--primary) 28%, var(--border));
+}
+
+.dark aside[data-collapsed] {
+  background: linear-gradient(180deg, rgba(11, 15, 22, 0.96) 0%, rgba(8, 11, 16, 0.98) 100%);
+  backdrop-filter: blur(14px);
+}
+
+/* Recharts tooltip & curve polish across all dashboards and reports */
+.recharts-default-tooltip {
+  border-radius: 0.75rem !important;
+  backdrop-filter: blur(14px) !important;
+  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.45) !important;
+}
+
+.dark .recharts-cartesian-grid line {
+  stroke: rgba(148, 163, 184, 0.12);
+}
+
+.recharts-bar-rectangle path {
+  transition: opacity 150ms ease, filter 150ms ease;
+}
+
+.recharts-bar-rectangle:hover path {
+  filter: brightness(1.08);
+}
+
+/* Installed PWA: there is no browser chrome to refresh from, so a rubber-band
+   pull on the page itself only reads as a glitch. Browser tabs keep the
+   native pull-to-refresh. */
+@media (display-mode: standalone) {
+  html,
+  body {
+    overscroll-behavior-y: none;
+  }
+}
+
+/* Recharts focuses its wrapper/surface on click; on macOS this draws a
+   browser focus ring around the whole chart. Suppress it — the chart conveys
+   selection via bar opacity, not a focus outline. */
+.recharts-wrapper:focus,
+.recharts-wrapper:focus-visible,
+.recharts-surface:focus,
+.recharts-surface:focus-visible,
+.recharts-wrapper *:focus,
+.recharts-wrapper *:focus-visible {
+  outline: none;
+}
+
+@keyframes vertice-highlight-flash {
+  0% {
+    background-color: color-mix(in srgb, var(--primary) 22%, transparent);
+    box-shadow: inset 3px 0 0 var(--primary);
+  }
+  60% {
+    background-color: color-mix(in srgb, var(--primary) 14%, transparent);
+    box-shadow: inset 3px 0 0 var(--primary);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: inset 3px 0 0 transparent;
+  }
+}
+
+.vertice-highlight-flash {
+  animation: vertice-highlight-flash 2.4s ease-out;
+}
+
+/* Soft ambient aurora for the auth brand panel — emerald & warm amber glows
+   over deep graphite. Only transform/opacity animate, never layout. */
+@keyframes vertice-aurora-1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(7%, 10%, 0) scale(1.18); }
+}
+@keyframes vertice-aurora-2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.12); }
+  50% { transform: translate3d(-9%, -7%, 0) scale(1); }
+}
+@keyframes vertice-aurora-3 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6%, -11%, 0) scale(1.22); }
+}
+
+.vertice-aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(78px);
+  will-change: transform;
+}
+.vertice-aurora-1 {
+  top: -12%;
+  left: -8%;
+  width: 62%;
+  height: 62%;
+  opacity: 0.42;
+  background: radial-gradient(circle at center, #10b981 0%, transparent 70%);
+  animation: vertice-aurora-1 24s ease-in-out infinite;
+}
+.vertice-aurora-2 {
+  right: -12%;
+  bottom: -18%;
+  width: 68%;
+  height: 68%;
+  opacity: 0.3;
+  background: radial-gradient(circle at center, #f59e0b 0%, transparent 70%);
+  animation: vertice-aurora-2 29s ease-in-out infinite;
+}
+.vertice-aurora-3 {
+  top: 28%;
+  left: 22%;
+  width: 46%;
+  height: 46%;
+  opacity: 0.32;
+  background: radial-gradient(circle at center, #14b8a6 0%, transparent 70%);
+  animation: vertice-aurora-3 33s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vertice-aurora {
+    animation: none;
+  }
+}
+
+/* Mobile & tablet responsive utilities (safe areas, smooth horizontal tables, dialogs) */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+[data-slot="table-container"],
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 640px) {
+  [data-slot="dialog-content"] {
+    max-width: calc(100vw - 1.5rem);
+    max-height: calc(100dvh - 2rem);
+  }
+}
+
+/* Custom sleek fintech scrollbars — thin, translucent, theme-aware with primary hover accent */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted-foreground) 24%, transparent) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted-foreground) 22%, transparent);
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  transition: background-color 180ms ease;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--primary) 60%, transparent);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+aside::-webkit-scrollbar {
+  width: 4px;
+}
+
+aside::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+aside:hover::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--primary) 35%, transparent);
+}
